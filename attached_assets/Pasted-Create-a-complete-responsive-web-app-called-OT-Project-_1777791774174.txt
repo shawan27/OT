@@ -1,0 +1,361 @@
+Create a complete responsive web app called “OT Project Manager” for contractors who build Operation Theatres, Modular OTs, ICUs, clean rooms, and hospital infrastructure projects.
+
+The app should be a modern SaaS-style project costing, quotation, payment, expense, and profit management dashboard.
+
+Tech requirements:
+- Use React + Tailwind CSS.
+- Use localStorage for data persistence.
+- No backend/database needed for now.
+- Make it fully responsive for desktop, tablet, and mobile.
+- Use clean reusable components.
+- Add demo/sample data so the app does not look empty.
+- Use INR currency formatting.
+- Make the UI polished, premium, and professional.
+
+Design style:
+- Modern business dashboard.
+- White/light main background.
+- Dark navy sidebar.
+- Green for profit/success.
+- Red for warnings/loss.
+- Yellow/orange for pending/low margin.
+- Rounded cards, clean tables, soft shadows.
+- Simple premium SaaS feel.
+- Mobile-friendly sidebar/navigation.
+- liquid glass, Glassmorphism
+- eye catching, easy to undersatnd for user
+
+App purpose:
+This tool helps OT/hospital project contractors manage multiple projects at the same time. They should be able to calculate actual project cost, decide how much to quote to the doctor/hospital, track margins, track payments, track expenses, and see real profit.
+
+Main user flow:
+Demo Login → Dashboard → Projects → Add Project → Project Detail → Add Cost Items → Suggest Doctor Quote → Track Payments → Track Expenses → View Profit Summary → View Quotation Preview.
+
+Pages/screens to build:
+
+1. Login Page
+- Create a simple demo login page.
+- Fields: email and password.
+- Add a “Demo Login” button.
+- Login can be fake using localStorage/session state.
+- After login, redirect to dashboard.
+
+2. Dashboard
+Show summary cards:
+- Active Projects
+- Total Quotation Value
+- Total Received
+- Total Pending
+- Total Expenses
+- Estimated Profit
+- Average Margin
+
+Also show:
+- Recent projects table
+- Project status badges
+- Quick “Add New Project” button
+- Profit/risk overview
+
+3. Projects Page
+Show all projects in a table/cards layout.
+Features:
+- Add New Project button
+- Search projects
+- Filter by status
+- View project button
+- Edit project button
+- Delete project button
+
+Each project should show:
+- Project name
+- Hospital/clinic name
+- Doctor name
+- City
+- Project type
+- Quoted amount
+- Received amount
+- Pending amount
+- Profit
+- Margin percentage
+- Status
+
+Project statuses:
+- Planning
+- In Progress
+- On Hold
+- Completed
+- Payment Pending
+
+Project types:
+- Modular OT
+- ICU Setup
+- Clean Room
+- Hospital Renovation
+- Medical Gas Pipeline
+- Other
+
+4. Add/Edit Project Form
+Fields:
+- Project name
+- Hospital/clinic name
+- Doctor name
+- Phone number
+- City
+- Project type
+- Start date
+- Deadline
+- Status
+- Notes
+
+Save projects in localStorage.
+
+5. Project Detail Page
+This is the main page for each project.
+
+Sections:
+A. Project Overview
+Show:
+- Project name
+- Doctor/hospital details
+- City
+- Type
+- Status
+- Start date
+- Deadline
+- Notes
+
+B. Cost Items
+Allow user to add/edit/delete cost items.
+
+Cost item fields:
+- Item name
+- Category
+- Quantity
+- Unit
+- Actual unit cost
+- Margin percentage
+- Doctor unit price
+- Total actual cost
+- Total doctor price
+- Profit
+
+Categories:
+- Wall Panels
+- Flooring
+- OT Light
+- HVAC
+- Electrical
+- Labour
+- Door
+- Glass
+- Medical Equipment
+- Transport
+- Installation
+- Miscellaneous
+
+Calculations:
+- Total Actual Cost = quantity × actual unit cost
+- Doctor Unit Price = actual unit cost + margin percentage
+- Total Doctor Price = quantity × doctor unit price
+- Profit = total doctor price - total actual cost
+- Margin % = profit / total doctor price × 100
+
+If user enters margin percentage, calculate doctor unit price automatically.
+If user edits doctor unit price manually, update profit accordingly.
+
+C. Suggest Doctor Quote Button
+Add a prominent button called “Suggest Doctor Quote”.
+
+When clicked, open a modal or panel where user can enter:
+- Desired margin percentage
+- Risk buffer percentage
+- GST percentage
+- Optional discount percentage
+
+Then calculate and show:
+- Actual Project Cost
+- Suggested Doctor Quote
+- GST Amount
+- Grand Total
+- Expected Profit
+- Profit Margin
+- Minimum Safe Quote
+- Negotiation Limit
+
+Suggested calculation logic:
+- Base actual cost = sum of all total actual costs + project expenses if needed
+- Desired profit = base actual cost × desired margin %
+- Risk buffer = base actual cost × risk buffer %
+- Quote before GST = base actual cost + desired profit + risk buffer - discount
+- GST amount = quote before GST × GST %
+- Grand total = quote before GST + GST amount
+- Minimum safe quote = base actual cost + desired profit
+- Negotiation limit = minimum safe quote
+
+Show warning:
+“Do not quote below the minimum safe quote or your profit may become too low.”
+
+Add button:
+“Apply Suggested Quote to Project”
+
+D. Payment Tracker
+Allow user to add/edit/delete payments.
+
+Payment fields:
+- Payment title
+- Amount
+- Date
+- Payment mode
+- Status
+- Notes
+
+Payment modes:
+- Cash
+- UPI
+- Bank Transfer
+- Cheque
+- Other
+
+Payment status:
+- Received
+- Pending
+- Overdue
+
+Show:
+- Total quote
+- Received amount
+- Pending amount
+- Payment completion percentage
+- Progress bar
+
+E. Expense Tracker
+Allow user to add/edit/delete expenses.
+
+Expense fields:
+- Expense title
+- Category
+- Amount
+- Date
+- Paid to
+- Notes
+
+Expense categories:
+- Vendor
+- Labour
+- Transport
+- Material
+- Food/Stay
+- Emergency
+- Other
+
+Show warning if actual expenses exceed estimated/project cost:
+“Cost exceeded by ₹X. Profit reduced.”
+
+F. Profit Summary
+Show live calculations:
+- Total Actual Item Cost
+- Total Doctor Quote
+- Total Expenses
+- Received Payment
+- Pending Payment
+- Expected Profit
+- Real Profit
+- Profit Margin %
+
+Color rules:
+- Green if margin is healthy
+- Yellow if margin is low
+- Red if project is at loss or risk
+
+6. Quotation Preview Page
+Create a doctor-facing quotation preview.
+
+Important:
+- Hide actual cost.
+- Only show doctor price.
+
+Show:
+- Company name: Demo MedBuild Solutions
+- Project name
+- Hospital/clinic name
+- Doctor name
+- City
+- Date
+- Item list
+- Quantity
+- Unit
+- Doctor unit price
+- Total price
+- Subtotal
+- GST
+- Grand total
+- Terms & conditions
+
+Terms:
+- 50% advance payment required before work starts.
+- Final payment before handover.
+- Prices may vary if project scope changes.
+- Warranty depends on product/vendor terms.
+- Delivery timeline depends on material availability.
+
+Add buttons:
+- Back to Project
+- Print Quotation
+- Download PDF placeholder button
+
+The PDF button can just show an alert for now: “PDF export will be added later.”
+
+7. Reports Page
+Create a simple reports page with:
+- Total revenue
+- Total expenses
+- Total profit
+- Average margin
+- Completed projects
+- Pending payments
+- Table of projects ranked by profit
+
+8. Settings Page
+Create simple settings:
+- Company name
+- Currency symbol
+- Default GST percentage
+- Default desired margin percentage
+- Default risk buffer percentage
+
+Save settings in localStorage.
+
+Demo/sample data:
+Add at least 4 demo projects:
+1. City Care Hospital OT Setup
+2. Sharma Clinic ICU Setup
+3. Metro Hospital Modular OT
+4. LifeLine Clean Room Project
+
+Each demo project should include:
+- Cost items
+- Payments
+- Expenses
+- Status
+- Profit data
+
+Important UX requirements:
+- All calculations should update live.
+- Data should persist after page refresh using localStorage.
+- Use confirmation before deleting projects/items/payments/expenses.
+- Show empty states where needed.
+- Use toast/alert messages after saving.
+- Use Indian Rupees formatting like ₹12,50,000.
+- Make forms clean and easy to use.
+- Add icons where helpful.
+- Keep navigation simple.
+
+Important business logic:
+- Contractor’s actual cost must never appear in quotation preview.
+- Doctor quote should be based on actual cost + margin + risk buffer + GST.
+- Profit should be calculated from doctor quote minus actual cost and expenses.
+- Pending payment = total quote - received payments.
+- Real profit = received payments - actual expenses so far.
+- Expected profit = total doctor quote - estimated/actual total cost.
+
+Build the full app in one Replit project. Make sure it runs without errors.

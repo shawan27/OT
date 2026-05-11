@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "OT Project Manager"
+version = "1.0.0"
+id = "artifacts/ot-project-manager"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23475
+
+[services.development]
+run = "pnpm --filter @workspace/ot-project-manager run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ot-project-manager", "run", "build" ]
+publicDir = "artifacts/ot-project-manager/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23475"
+BASE_PATH = "/"
